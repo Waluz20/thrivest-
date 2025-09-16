@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard - Thrivest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100">
+  <header class="bg-blue-700 text-white p-4 text-center">
+    <h1 class="text-2xl font-bold">Thrivest Dashboard</h1>
+  </header>
+  <main class="p-6">
+    <h2 class="text-xl font-semibold mb-4">Welcome, User</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="font-bold mb-2">ROI Performance</h3>
+        <canvas id="roiChart"></canvas>
+      </div>
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="font-bold mb-2">Deposit Methods</h3>
+        <div class="space-y-2">
+          <button class="w-full bg-green-600 text-white py-2 rounded">M-Pesa</button>
+          <button class="w-full bg-blue-500 text-white py-2 rounded">PayPal</button>
+          <button class="w-full bg-yellow-500 text-white py-2 rounded">Binance</button>
+          <button class="w-full bg-purple-600 text-white py-2 rounded">Trust Wallet</button>
+          <button class="w-full bg-gray-700 text-white py-2 rounded">Stripe</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const ctx = document.getElementById('roiChart').getContext('2d');
+    const roiChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Day 1','Day 2','Day 3','Day 4','Day 5','Day 6','Day 7'],
+        datasets: [{
+          label: 'ROI Growth',
+          data: [100, 102, 104, 106, 109, 112, 115],
+          borderColor: 'blue',
+          fill: false
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
